@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#130f20">
+    <meta name="description" content="A tiny birthday surprise for a very big personality.">
+    <title>A Little Birthday Chaos ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#welcome" aria-label="Birthday surprise home">
+        <span class="wordmark-icon">✳</span> Happy Happy B'day
+      </a>
+      <a class="topbar-link" href="#birthday">Your day <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero section-shell" id="welcome" aria-labelledby="welcome-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Happeiiiii B'day Shatakshi</p>
+          <h1 id="welcome-title">Hey, you Cutuu<br><span class="script-text">Happpieeeee B'day</span> <span class="laugh">😂</span></h1>
+          <p class="hero-subtitle">Someone has prepared a little surprise for you.<br>Try not to make a scene.</p>
+          <button class="button button-primary" id="open-surprise" type="button">
+            Open your surprise <span aria-hidden="true">🎁</span>
+          </button>
+          <p class="tiny-note">P.S. No emotional blackmail was used. Probably.</p>
+        </div>
+        <div class="hero-art" aria-label="A wrapped birthday gift">
+          <span class="orbit orbit-one" aria-hidden="true">✦</span>
+          <span class="orbit orbit-two" aria-hidden="true">♡</span>
+          <span class="orbit orbit-three" aria-hidden="true">✧</span>
+          <div class="gift-shadow"></div>
+          <div class="gift-box" id="gift-box">
+            <div class="gift-lid"><span class="gift-bow">✿</span></div>
+            <div class="gift-body"><span class="gift-ribbon"></span><span class="gift-sticker">FOR<br>YOU</span></div>
+          </div>
+          <p class="art-caption">handle with ✨ curiosity ✨</p>
+        </div>
+        <a class="scroll-cue" href="#birthday"><span class="scroll-line"></span> THERE'S MORE, OBVIOUSLY</a>
+      </section>
+
+      <section class="birthday section-shell" id="birthday" aria-labelledby="birthday-title">
+        <div class="section-heading centered">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Bhai Ka B'day</p>
+          <h2 id="birthday-title">IT'S YOUR <span class="script-text">dayyyyy!</span> <span aria-hidden="true">🎂</span></h2>
+          <p>One whole day to be celebrated, spoiled, and mildly overhyped.</p>
+        </div>
+
+        <div class="birthday-card">
+          <div class="birthday-card-top">
+            <div class="date-stamp"><span>DEC</span><strong>22</strong></div>
+            <div class="date-copy">
+              <span class="micro-label">THE DAY THE WORLD GOT LOUDER</span>
+              <h3>December twenty-second</h3>
+              <p>B'day Girl In Demand .</p>
+            </div>
+            <span class="sparkle-mark" aria-hidden="true">✷</span>
+          </div>
+          <div class="countdown" aria-label="Countdown to December 22">
+            <div class="countdown-unit"><strong id="count-days">00</strong><span>days</span></div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-unit"><strong id="count-hours">00</strong><span>hours</span></div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-unit"><strong id="count-minutes">00</strong><span>minutes</span></div>
+            <span class="countdown-separator">:</span>
+            <div class="countdown-unit"><strong id="count-seconds">00</strong><span>seconds</span></div>
+          </div>
+          <p class="countdown-caption" id="countdown-caption">Counting down to your annual main-character moment.</p>
+
+          <div class="cake-wrap" aria-label="Birthday cake with candles">
+            <div class="cake-candles" id="cake-candles">
+              <span class="candle"><i class="flame"></i></span>
+              <span class="candle"><i class="flame"></i></span>
+              <span class="candle"><i class="flame"></i></span>
+            </div>
+            <div class="cake cake-top"></div>
+            <div class="cake cake-middle"><span class="icing-drip"></span></div>
+            <div class="cake cake-bottom"><span class="cake-sprinkles">✦　·　✦　·　✦</span></div>
+            <div class="cake-plate"></div>
+            <span class="cake-float cake-heart" aria-hidden="true">♡</span>
+            <span class="cake-float cake-star" aria-hidden="true">✦</span>
+          </div>
+          <button class="button button-outline" id="wish-button" type="button">Make a wish <span aria-hidden="true">✨</span></button>
+          <p class="wish-feedback" id="wish-feedback" aria-live="polite">Close your eyes first. Yes, actually close them.</p>
+        </div>
+        <div class="birthday-footnote"><span>✦</span> Calories from birthday cake do not count. This is science. <span>✦</span></div>
+      </section>
+
+      <section class="appreciation section-shell" id="friendship" aria-labelledby="friendship-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A TOTALLY UNBIASED REPORT</p>
+          <h2 id="friendship-title">A small appreciation for<br><span class="script-text">this walking disaster.</span> 😂</h2>
+          <p>We ran a very serious investigation. The results are... concerning.</p>
+        </div>
+        <div class="award-grid">
+          <article class="award-card card-pink">
+            <span class="award-number">01 / VERY LOUD</span><span class="award-icon" aria-hidden="true">🏆</span>
+            <h3>Professional<br>Gaali Expert</h3><p>Vocabulary that would make a sailor say, “okay, relax.”</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="award-card card-lilac">
+            <span class="award-number">02 / AWARD-WINNING</span><span class="award-icon" aria-hidden="true">🎭</span>
+            <h3>Drama Department<br>Ki HOD</h3><p>Every minor inconvenience gets a full cinematic universe.</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="award-card card-peach">
+            <span class="award-number">03 / UNPREDICTABLE</span><span class="award-icon" aria-hidden="true">🤣</span>
+            <h3>Certified Mood<br>Swing Specialist</h3><p>Plot twists? She is the plot twist.</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="award-card card-blue">
+            <span class="award-number">04 / HANDLE WITH CARE</span><span class="award-icon" aria-hidden="true">☠️</span>
+            <h3>Cute dikhti hai,<br>par dangerous hai</h3><p>Proceed with snacks, compliments, and a tiny bit of fear.</p>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+        <p class="disclaimer"><span aria-hidden="true">※</span> All awards are final. Appeals may be submitted with cake.</p>
+      </section>
+
+      <section class="photo-gallery section-shell" id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-heading">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> THE CAMERA ROLL AUDIT</p>
+            <h2 id="gallery-title">Some Random Memories &amp;<br><span class="script-text">Your Pretty Moments</span> 📸</h2>
+            <p>Okay madam, thodi tareef toh banti hai! 😂</p>
+          </div>
+          <div class="gallery-tools">
+            <label class="button button-outline upload-button" for="photo-upload">
+              Add your photos <span aria-hidden="true">＋</span>
+              <input id="photo-upload" class="upload-input" type="file" accept="image/*" multiple aria-label="Select photos from your device for a private preview">
+            </label>
+            <button class="clear-uploads" id="clear-uploads" type="button" hidden>Clear previews</button>
+          </div>
+        </div>
+        <p class="upload-status" id="upload-status" aria-live="polite">Add more photos for a private preview — nothing gets uploaded.</p>
+        <div class="gallery-grid" id="gallery-grid" aria-label="Birthday photo gallery"></div>
+      </section>
+
+      <section class="photo-wall section-shell" id="photo-wall" aria-labelledby="photo-wall-title">
+        <div class="photo-wall-panel">
+          <span class="wall-doodle wall-doodle-one" aria-hidden="true">♡</span>
+          <span class="wall-doodle wall-doodle-two" aria-hidden="true">✦</span>
+          <span class="wall-doodle wall-doodle-three" aria-hidden="true">✧</span>
+          <div class="section-heading centered">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> COLLECTED EVIDENCE</p>
+            <h2 id="photo-wall-title">Your Little Photo <span class="script-text">Museum</span> 🖼️</h2>
+            <p>A tiny scrapbook of main-character energy.</p>
+          </div>
+          <div class="photo-wall-grid" id="photo-wall-grid" aria-label="Scrapbook photo wall"></div>
+          <p class="wall-note">A museum-quality collection. Please do not touch the exhibits. (Touch them.)</p>
+        </div>
+      </section>
+
+      <section class="message-section section-shell" id="message" aria-labelledby="message-title">
+        <div class="message-orbit message-orbit-a" aria-hidden="true">♡</div>
+        <div class="message-orbit message-orbit-b" aria-hidden="true">✧</div>
+        <article class="message-card">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> BRIEFLY BEING NICE HERE</p>
+          <h2 id="message-title">Okay, jokes <span class="script-text">apart...</span> <span aria-hidden="true">❤️</span></h2>
+          <div class="message-body">
+            <p>Honestly, humari dosti nayi hai, lekin tumse baat karke kabhi aisa feel nahi hua ki hum ek doosre ko abhi-abhi jaane hain. Tumhari bakwaas, tumhari gaaliyan, tumhara random behaviour aur tumhari woh funny baatein... sab kuch alag hi hai.</p>
+            <p>Bas hamesha aise hi rehna. Khush rehna, khulkar hasna aur life mein jo bhi chahti ho woh sab achieve karna.</p>
+            <p>Aur haan, kabhi zyada pareshan mat hona. Life mein ups and downs aate rehte hain, lekin tum un sabse zyada strong ho.</p>
+            <p>I genuinely wish ki tumhari life mein har woh cheez aaye jo tumhe khush rakhe. </p>
+            <p>Always Be Strong</p>
+            <p class="message-signoff">Happy Birthday, you crazy human! <span aria-hidden="true">❤️</span></p>
+          </div>
+          <span class="message-stamp" aria-hidden="true">FRIEND<br>APPROVED</span>
+        </article>
+      </section>
+
+      <section class="last-surprise section-shell" id="surprise" aria-labelledby="surprise-title">
+        <div class="surprise-deco" aria-hidden="true">?!</div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> THIS IS YOUR FINAL WARNING</p>
+        <h2 id="surprise-title">Ek last surprise <span class="script-text">baaki hai.</span> 👀</h2>
+        <p>There is absolutely no reason to press this button.<br>So obviously, you are going to press it.</p>
+        <button class="button button-danger" id="mystery-button" type="button">Don't touch this button <span aria-hidden="true">😂</span></button>
+      </section>
+
+      <section class="finale section-shell" id="finale" aria-labelledby="finale-title">
+        <div class="finale-spark finale-spark-one" aria-hidden="true">✦</div>
+        <div class="finale-spark finale-spark-two" aria-hidden="true">✧</div>
+        <div class="finale-spark finale-spark-three" aria-hidden="true">♡</div>
+        <span class="finale-icon" aria-hidden="true">🎂</span>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> THAT'S A WRAP, BIRTHDAY GIRL</p>
+        <h2 id="finale-title">Once again,<br><span class="script-text">happy birthday!</span> <span aria-hidden="true">❤️</span></h2>
+        <p>Stay crazy, stay happy, and never stop being yourself.</p>
+        <button class="text-button" id="replay-button" type="button">One more time? <span aria-hidden="true">↗</span></button>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Made with ✨ and a healthy amount of chaos</span><a href="#welcome">Back to the top ↑</a></footer>
+
+    <dialog class="surprise-dialog" id="surprise-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close surprise">×</button>
+      <span class="dialog-emoji" aria-hidden="true">🧁</span>
+      <p class="eyebrow"><span class="eyebrow-dot"></span> OFFICIAL FRIENDSHIP NOTICE</p>
+      <h2 id="dialog-title">You have been<br><span class="script-text">lovingly roasted.</span></h2>
+      <p class="dialog-message" id="dialog-message"></p>
+      <button class="button button-primary" id="dialog-again" type="button">Another one? <span aria-hidden="true">🎲</span></button>
+    </dialog>
+    <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Photo viewer">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+      <button class="lightbox-nav lightbox-previous" id="lightbox-previous" type="button" aria-label="Previous photo">←</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-image" alt="">
+        <figcaption>
+          <span class="lightbox-caption" id="lightbox-caption"></span>
+          <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">→</button>
+    </dialog>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  </body>
+</html>

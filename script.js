@@ -1,0 +1,284 @@
+const giftBox = document.querySelector("#gift-box");
+const openSurpriseButton = document.querySelector("#open-surprise");
+const wishButton = document.querySelector("#wish-button");
+const wishFeedback = document.querySelector("#wish-feedback");
+const candles = document.querySelector("#cake-candles");
+const mysteryButton = document.querySelector("#mystery-button");
+const surpriseDialog = document.querySelector("#surprise-dialog");
+const dialogMessage = document.querySelector("#dialog-message");
+const confettiLayer = document.querySelector("#confetti-layer");
+const photoGalleryGrid = document.querySelector("#gallery-grid");
+const photoWallGrid = document.querySelector("#photo-wall-grid");
+const photoUploadInput = document.querySelector("#photo-upload");
+const clearUploadsButton = document.querySelector("#clear-uploads");
+const uploadStatus = document.querySelector("#upload-status");
+const photoLightbox = document.querySelector("#photo-lightbox");
+const lightboxImage = document.querySelector("#lightbox-image");
+const lightboxCaption = document.querySelector("#lightbox-caption");
+const lightboxCounter = document.querySelector("#lightbox-counter");
+
+const birthdayPhotos = [
+  { image: "assets/images/photo1.jpg", caption: "Madam ki smile toh dekho 😂" },
+  { image: "assets/images/photo2.jpg", caption: "A little black-and-white drama 🖤" },
+  { image: "assets/images/photo3.jpg", caption: "Nature, sunshine, and a tiny love note 🌿" },
+  { image: "assets/images/photo4.jpg", caption: "Making the cafe jealous ☕" },
+  { image: "assets/images/photo5.jpg", caption: "Soft smile, main-character energy ✨" },
+  { image: "assets/images/photo6.jpg", caption: "Park stroll? Make it a photoshoot 🌳" },
+  { image: "assets/images/photo7.jpg", caption: "Caught a little daydream 🌱" },
+  { image: "assets/images/photo8.jpg", caption: "A quiet moment, full of charm 💜" },
+  { image: "assets/images/photo9.jpg", caption: "The softest close-up 🖤" },
+  { image: "assets/images/photo10.jpg", caption: "Caught in a focused moment 💜" },
+  { image: "assets/images/photo11.jpg", caption: "Desi glam mode, activated ✨" },
+  { image: "assets/images/photo12.jpg", caption: "Blue skies in human form ☀️💙" },
+  { image: "assets/images/photo13.jpg", caption: "Smile so bright, brightness slider gave up ☀️" },
+  { image: "assets/images/photo14.jpg", caption: "Sunglasses on, main character on 😎" },
+  { image: "assets/images/photo15.jpg", caption: "A little blue, a lot of cute 💙" },
+  { image: "assets/images/photo16.jpg", caption: "Ethnic fit, instant magic 🌸" },
+  { image: "assets/images/photo17.jpg", caption: "Pink suit, top-tier attitude 💗" },
+  { image: "assets/images/photo18.jpg", caption: "One postcard-worthy moment 🌳" },
+  { image: "assets/images/photo19.jpg", caption: "Serving looks without trying 💅" },
+  { image: "assets/images/photo20.jpg", caption: "Fairy lights make everything magical ✨" },
+  { image: "assets/images/photo21.jpg", caption: "Pink fit, main-character glow 💖" }
+];
+
+const friendshipMessages = [
+  "Breaking news: local menace gets one (1) day off from being roasted. Terms and conditions apply.",
+  "You are a limited-edition human: 40% sunshine, 60% unprovoked gaaliyan.",
+  "Your talent for turning a normal conversation into absolute bakwaas is honestly unmatched.",
+  "Official reminder: you are very loved. Do not let this information make you more dramatic.",
+  "May your cake be huge, your problems be tiny, and your phone battery never betray you."
+];
+
+const confettiColors = ["#f5a7ce", "#c5a5ff", "#ffcf91", "#a9e3dc", "#fff1bd", "#ed91a7"];
+let wishMade = false;
+let lastMessageIndex = -1;
+let uploadedPhotos = [];
+let lightboxPhotos = [];
+let lightboxIndex = 0;
+
+const fallbackPhoto = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#795b88"/><stop offset="1" stop-color="#d392b5"/></linearGradient></defs><rect width="640" height="800" fill="url(#g)"/><circle cx="320" cy="320" r="115" fill="#f3d9e8" opacity=".8"/><path d="M92 700c30-145 128-218 228-218s198 73 228 218" fill="#f3d9e8" opacity=".8"/><text x="320" y="770" fill="#fff" font-family="sans-serif" font-size="24" text-anchor="middle">a little memory ♡</text></svg>'
+)}`;
+
+function openGift() {
+  if (!giftBox.classList.contains("is-open")) {
+    giftBox.classList.add("is-open");
+    launchConfetti(65);
+  }
+  document.querySelector("#birthday").scrollIntoView({ behavior: "smooth" });
+}
+
+function launchConfetti(amount = 90) {
+  const fragment = document.createDocumentFragment();
+  for (let index = 0; index < amount; index += 1) {
+    const piece = document.createElement("span");
+    const isStar = index % 9 === 0;
+    piece.className = `confetti-piece${index % 4 === 0 ? " circle" : ""}${isStar ? " star" : ""}`;
+    if (isStar) piece.textContent = "✦";
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.backgroundColor = confettiColors[index % confettiColors.length];
+    piece.style.setProperty("--fall-time", `${2 + Math.random() * 2.2}s`);
+    piece.style.setProperty("--drift", `${Math.round(Math.random() * 200 - 100)}px`);
+    piece.style.setProperty("--spin", `${Math.round(Math.random() * 900 - 450)}deg`);
+    piece.style.animationDelay = `${Math.random() * 0.65}s`;
+    fragment.append(piece);
+  }
+  confettiLayer.append(fragment);
+  window.setTimeout(() => confettiLayer.replaceChildren(), 5200);
+}
+
+function makeWish() {
+  if (wishMade) {
+    wishFeedback.textContent = "You already made a wish! The universe is processing it. ✨";
+    return;
+  }
+  wishMade = true;
+  candles.classList.add("is-out");
+  wishFeedback.textContent = "Wish sent! The universe has been notified. ✨";
+  wishButton.innerHTML = 'Wish sent <span aria-hidden="true">💫</span>';
+  wishButton.setAttribute("aria-label", "Your wish has been sent");
+  launchConfetti(110);
+}
+
+function showRandomMessage() {
+  let nextIndex = Math.floor(Math.random() * friendshipMessages.length);
+  if (friendshipMessages.length > 1 && nextIndex === lastMessageIndex) {
+    nextIndex = (nextIndex + 1) % friendshipMessages.length;
+  }
+  lastMessageIndex = nextIndex;
+  dialogMessage.textContent = friendshipMessages[nextIndex];
+}
+
+function openMysterySurprise() {
+  showRandomMessage();
+  surpriseDialog.showModal();
+  launchConfetti(75);
+}
+
+function updateCountdown() {
+  const now = new Date();
+  let birthday = new Date(now.getFullYear(), 11, 22, 0, 0, 0);
+  if (now > birthday && now.toDateString() !== birthday.toDateString()) {
+    birthday = new Date(now.getFullYear() + 1, 11, 22, 0, 0, 0);
+  }
+
+  const remaining = Math.max(0, birthday.getTime() - now.getTime());
+  const days = Math.floor(remaining / 86_400_000);
+  const hours = Math.floor((remaining % 86_400_000) / 3_600_000);
+  const minutes = Math.floor((remaining % 3_600_000) / 60_000);
+  const seconds = Math.floor((remaining % 60_000) / 1_000);
+  document.querySelector("#count-days").textContent = String(days).padStart(2, "0");
+  document.querySelector("#count-hours").textContent = String(hours).padStart(2, "0");
+  document.querySelector("#count-minutes").textContent = String(minutes).padStart(2, "0");
+  document.querySelector("#count-seconds").textContent = String(seconds).padStart(2, "0");
+  document.querySelector("#countdown-caption").textContent = days === 0
+    ? "It's your day! Time for your annual main-character moment."
+    : "Counting down to your annual main-character moment.";
+}
+
+function setPhotoSource(image, source) {
+  image.dataset.requestedSource = source;
+  image.dataset.fallbackApplied = "false";
+  image.onerror = () => {
+    if (image.dataset.requestedSource !== source || image.dataset.fallbackApplied === "true") return;
+    image.dataset.fallbackApplied = "true";
+    image.onerror = null;
+    image.src = fallbackPhoto;
+  };
+  image.src = source;
+}
+
+function createPhotoCard(photo, index, photos, isWall = false) {
+  const card = document.createElement("button");
+  card.className = `photo-card${isWall ? " photo-wall-card" : ""}${photo.isUpload ? " is-upload" : ""}`;
+  card.type = "button";
+  card.setAttribute("aria-label", `Open photo ${index + 1}: ${photo.caption}`);
+
+  const image = new Image();
+  image.className = "photo-card-image";
+  image.alt = photo.caption;
+  image.loading = "lazy";
+  image.decoding = "async";
+  setPhotoSource(image, photo.image);
+
+  const caption = document.createElement("span");
+  caption.className = "photo-card-caption";
+  caption.textContent = photo.caption;
+  card.append(image, caption);
+  card.addEventListener("click", () => openPhotoLightbox(photos, index));
+  return card;
+}
+
+function renderPhotoCollections() {
+  const galleryPhotos = birthdayPhotos.concat(uploadedPhotos);
+  photoGalleryGrid.replaceChildren();
+  galleryPhotos.forEach((photo, index) => {
+    photoGalleryGrid.append(createPhotoCard(photo, index, galleryPhotos));
+  });
+
+  photoWallGrid.replaceChildren();
+  birthdayPhotos.forEach((photo, index) => {
+    photoWallGrid.append(createPhotoCard(photo, index, birthdayPhotos, true));
+  });
+}
+
+function updateLightboxPhoto() {
+  const photo = lightboxPhotos[lightboxIndex];
+  if (!photo) return;
+  setPhotoSource(lightboxImage, photo.image);
+  lightboxImage.alt = photo.caption;
+  lightboxCaption.textContent = photo.caption;
+  lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxPhotos.length}`;
+}
+
+function openPhotoLightbox(photos, index) {
+  lightboxPhotos = photos;
+  lightboxIndex = index;
+  updateLightboxPhoto();
+  photoLightbox.showModal();
+}
+
+function moveLightbox(direction) {
+  if (lightboxPhotos.length < 2) return;
+  lightboxIndex = (lightboxIndex + direction + lightboxPhotos.length) % lightboxPhotos.length;
+  updateLightboxPhoto();
+}
+
+photoUploadInput.addEventListener("change", () => {
+  const selectedFiles = Array.from(photoUploadInput.files || []);
+  const imageFiles = selectedFiles.filter((file) => file.type.startsWith("image/"));
+  const rejectedCount = selectedFiles.length - imageFiles.length;
+
+  imageFiles.forEach((file) => {
+    const objectUrl = URL.createObjectURL(file);
+    uploadedPhotos.push({
+      image: objectUrl,
+      caption: `Your new memory — ${file.name}`,
+      isUpload: true,
+      objectUrl
+    });
+  });
+
+  if (imageFiles.length > 0) {
+    clearUploadsButton.hidden = false;
+    uploadStatus.textContent = `${uploadedPhotos.length} local preview${uploadedPhotos.length === 1 ? "" : "s"} added. They're only visible in this browser session.`;
+    renderPhotoCollections();
+  } else if (selectedFiles.length === 0) {
+    uploadStatus.textContent = "No photos selected. Your sample gallery is unchanged.";
+  }
+  if (rejectedCount > 0) {
+    uploadStatus.textContent += ` ${rejectedCount} non-image file${rejectedCount === 1 ? " was" : "s were"} skipped.`;
+  }
+  photoUploadInput.value = "";
+});
+
+clearUploadsButton.addEventListener("click", () => {
+  uploadedPhotos.forEach((photo) => URL.revokeObjectURL(photo.objectUrl));
+  uploadedPhotos = [];
+  clearUploadsButton.hidden = true;
+  uploadStatus.textContent = "Local previews cleared. Your photos are unchanged.";
+  renderPhotoCollections();
+});
+
+document.querySelector("#lightbox-close").addEventListener("click", () => photoLightbox.close());
+document.querySelector("#lightbox-previous").addEventListener("click", () => moveLightbox(-1));
+document.querySelector("#lightbox-next").addEventListener("click", () => moveLightbox(1));
+photoLightbox.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveLightbox(-1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    moveLightbox(1);
+  } else if (event.key === "Escape") {
+    photoLightbox.close();
+  }
+});
+photoLightbox.addEventListener("click", (event) => {
+  if (event.target === photoLightbox) photoLightbox.close();
+});
+window.addEventListener("pagehide", () => {
+  uploadedPhotos.forEach((photo) => URL.revokeObjectURL(photo.objectUrl));
+});
+
+openSurpriseButton.addEventListener("click", openGift);
+wishButton.addEventListener("click", makeWish);
+mysteryButton.addEventListener("click", openMysterySurprise);
+document.querySelector("#dialog-close").addEventListener("click", () => surpriseDialog.close());
+document.querySelector("#dialog-again").addEventListener("click", () => {
+  showRandomMessage();
+  launchConfetti(45);
+});
+document.querySelector("#replay-button").addEventListener("click", () => {
+  giftBox.classList.remove("is-open");
+  candles.classList.remove("is-out");
+  wishMade = false;
+  wishButton.innerHTML = 'Make a wish <span aria-hidden="true">✨</span>';
+  wishButton.removeAttribute("aria-label");
+  wishFeedback.textContent = "Close your eyes first. Yes, actually close them.";
+  document.querySelector("#welcome").scrollIntoView({ behavior: "smooth" });
+});
+
+renderPhotoCollections();
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
