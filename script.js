@@ -76,7 +76,7 @@ const friendshipMessages = [
   "You deserve soft days and people who understand your silence."
 ];
 
-const confettiColors = ["#f5a7ce", "#c5a5ff", "#ffcf91", "#a9e3dc", "#fff1bd", "#ed91a7"];
+const confettiColors = ["#b7e4c7", "#83bc98", "#e7d99f", "#d9efd9", "#f0e8bd", "#9bceb0"];
 let wishMade = false;
 let lastMessageIndex = -1;
 let uploadedPhotos = [];
