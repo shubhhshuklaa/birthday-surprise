@@ -587,6 +587,16 @@ button:focus-visible, a:focus-visible { outline-color: #f7d8c5; }
     #111321;
 }
 .opening-memories { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.opening-content { isolation: isolate; }
+.opening-content::before {
+  position: absolute;
+  z-index: -1;
+  inset: -50px -95px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(17,19,33,.96) 0%, rgba(17,19,33,.82) 48%, rgba(17,19,33,.4) 72%, transparent 100%);
+  content: "";
+  pointer-events: none;
+}
 .opening-photo-bubble {
   position: absolute;
   display: block;
@@ -634,7 +644,7 @@ button:focus-visible, a:focus-visible { outline-color: #f7d8c5; }
 @media (max-width: 520px) {
   .cinema-envelope { animation-name: envelope-float-mobile; }
   .opening-content h1 { font-size: clamp(25px, 7vw, 29px); }
-  .opening-photo-bubble { width: clamp(52px, 15vw, 68px); }
+  .opening-photo-bubble { width: clamp(44px, 13vw, 56px); }
   @keyframes envelope-float-mobile {
     0%, 100% { transform: scale(.88) translateY(0); }
     50% { transform: scale(.88) translateY(-7px); }
