@@ -586,6 +586,23 @@ button:focus-visible, a:focus-visible { outline-color: #f7d8c5; }
     radial-gradient(circle at 20% 20%, rgba(253,170,129,.12), transparent 24%),
     #111321;
 }
+.opening-memories { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.opening-photo-bubble {
+  position: absolute;
+  display: block;
+  width: clamp(72px, 9vw, 124px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid rgba(255,241,228,.76);
+  border-radius: 50%;
+  background: #54182b;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4), 0 0 20px rgba(253,170,129,.2);
+  pointer-events: auto;
+  animation: opening-photo-float 5.5s ease-in-out infinite;
+  transition: scale .28s ease, box-shadow .28s ease;
+}
+.opening-photo-bubble img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.opening-photo-bubble:hover { z-index: 1; scale: 1.12; box-shadow: 0 18px 36px rgba(0,0,0,.48), 0 0 27px rgba(253,170,129,.42); }
 .opening-star { background: #fff1e4; box-shadow: 0 0 10px #fdaa81; }
 .opening-kicker { color: #d5c3c0; }
 .opening-content h1 { color: #fff1e4; }
@@ -617,10 +634,25 @@ button:focus-visible, a:focus-visible { outline-color: #f7d8c5; }
 @media (max-width: 520px) {
   .cinema-envelope { animation-name: envelope-float-mobile; }
   .opening-content h1 { font-size: clamp(25px, 7vw, 29px); }
+  .opening-photo-bubble { width: clamp(56px, 16vw, 68px); }
+  .opening-photo-bubble:nth-child(1) { left: 3%; top: 4%; }
+  .opening-photo-bubble:nth-child(2) { right: 3%; top: 4%; }
+  .opening-photo-bubble:nth-child(3) { left: 3%; top: 25%; }
+  .opening-photo-bubble:nth-child(4) { right: 3%; top: 25%; }
+  .opening-photo-bubble:nth-child(5) { left: 3%; bottom: 4%; }
+  .opening-photo-bubble:nth-child(6) { right: 3%; bottom: 4%; }
+  .opening-photo-bubble:nth-child(7) { left: 22%; top: 4%; }
+  .opening-photo-bubble:nth-child(8) { right: 22%; bottom: 4%; }
+  .opening-photo-bubble:nth-child(9) { left: 22%; top: 16%; }
+  .opening-photo-bubble:nth-child(10) { right: 22%; top: 16%; }
   @keyframes envelope-float-mobile {
     0%, 100% { transform: scale(.88) translateY(0); }
     50% { transform: scale(.88) translateY(-7px); }
   }
+}
+@keyframes opening-photo-float {
+  0%, 100% { transform: translateY(0) rotate(var(--bubble-tilt, -2deg)); }
+  50% { transform: translateY(var(--bubble-float, -12px)) rotate(2deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cinema-envelope { animation: none; }

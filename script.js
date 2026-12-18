@@ -22,6 +22,7 @@ const cinemaEnvelope = document.querySelector("#cinema-envelope");
 const openingButton = document.querySelector("#opening-button");
 const openingTyped = document.querySelector("#opening-typed");
 const openingStars = document.querySelector("#opening-stars");
+const openingMemories = document.querySelector("#opening-memories");
 const birthdayAudio = document.querySelector("#birthday-audio");
 const musicPlayer = document.querySelector("#music-player");
 const musicToggle = document.querySelector("#music-toggle");
@@ -98,6 +99,44 @@ function createOpeningStars() {
     star.style.animationDelay = `${Math.random() * 2}s`;
     openingStars.append(star);
   }
+}
+
+function createOpeningMemories() {
+  const positions = [
+    { left: "3%", top: "5%" },
+    { right: "4%", top: "11%" },
+    { left: "4%", top: "39%" },
+    { right: "4%", top: "43%" },
+    { left: "4%", bottom: "6%" },
+    { right: "4%", bottom: "6%" },
+    { left: "24%", top: "6%" },
+    { right: "24%", bottom: "6%" },
+    { left: "23%", top: "81%" },
+    { right: "23%", top: "78%" }
+  ];
+  const photoPool = birthdayPhotos.slice();
+
+  positions.forEach((position) => {
+    const photoIndex = Math.floor(Math.random() * photoPool.length);
+    const photo = photoPool.splice(photoIndex, 1)[0];
+    const bubble = document.createElement("span");
+    const image = new Image();
+
+    bubble.className = "opening-photo-bubble";
+    Object.entries(position).forEach(([property, value]) => {
+      bubble.style[property] = value;
+    });
+    bubble.style.animationDelay = `${Math.random() * -5}s`;
+    bubble.style.setProperty("--bubble-float", `${-7 - Math.random() * 8}px`);
+    bubble.style.setProperty("--bubble-tilt", `${Math.round(Math.random() * 8 - 4)}deg`);
+
+    image.src = photo.image;
+    image.alt = "";
+    image.loading = "eager";
+    image.decoding = "async";
+    bubble.append(image);
+    openingMemories.append(bubble);
+  });
 }
 
 function typeOpeningGreeting() {
@@ -476,6 +515,7 @@ renderPhotoCollections();
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 createOpeningStars();
+createOpeningMemories();
 createFriendshipHearts();
 typeOpeningGreeting();
 
