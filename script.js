@@ -22,7 +22,6 @@ const cinemaEnvelope = document.querySelector("#cinema-envelope");
 const openingButton = document.querySelector("#opening-button");
 const openingTyped = document.querySelector("#opening-typed");
 const openingStars = document.querySelector("#opening-stars");
-const openingMemories = document.querySelector("#opening-memories");
 const birthdayAudio = document.querySelector("#birthday-audio");
 const musicPlayer = document.querySelector("#music-player");
 const musicToggle = document.querySelector("#music-toggle");
@@ -99,43 +98,6 @@ function createOpeningStars() {
     star.style.animationDelay = `${Math.random() * 2}s`;
     openingStars.append(star);
   }
-}
-
-function createOpeningMemories() {
-  const photoSelection = birthdayPhotos.slice();
-  const positions = Array.from({ length: 5 }, (_, row) =>
-    Array.from({ length: 7 }, (_, column) => ({ row, column }))
-  ).flat();
-
-  for (let index = 0; index < 14; index += 1) {
-    const photoIndex = Math.floor(Math.random() * birthdayPhotos.length);
-    photoSelection.push(birthdayPhotos[photoIndex]);
-  }
-
-  for (let index = photoSelection.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [photoSelection[index], photoSelection[swapIndex]] = [photoSelection[swapIndex], photoSelection[index]];
-  }
-
-  photoSelection.forEach((photo, index) => {
-    const position = positions[index];
-    const bubble = document.createElement("span");
-    const image = new Image();
-
-    bubble.className = "opening-photo-bubble";
-    bubble.style.left = `${8 + position.column * 14}%`;
-    bubble.style.top = `${9 + position.row * 20.5}%`;
-    bubble.style.animationDelay = `${Math.random() * -5}s`;
-    bubble.style.setProperty("--bubble-rise", `${7 + Math.random() * 8}px`);
-    bubble.style.setProperty("--bubble-tilt", `${Math.round(Math.random() * 8 - 4)}deg`);
-
-    image.src = photo.image;
-    image.alt = "";
-    image.loading = "eager";
-    image.decoding = "async";
-    bubble.append(image);
-    openingMemories.append(bubble);
-  });
 }
 
 function typeOpeningGreeting() {
@@ -514,7 +476,6 @@ renderPhotoCollections();
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 createOpeningStars();
-createOpeningMemories();
 createFriendshipHearts();
 typeOpeningGreeting();
 
