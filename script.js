@@ -59,24 +59,23 @@ const birthdayPhotos = [
 ];
 
 const friendshipMessages = [
-  "Breaking news: local menace gets one (1) day off from being roasted. Terms and conditions apply.",
-  "You are a limited-edition human: 40% sunshine, 60% unprovoked gaaliyan.",
-  "Your talent for turning a normal conversation into absolute bakwaas is honestly unmatched.",
-  "Official reminder: you are very loved. Do not let this information make you more dramatic.",
-  "May your cake be huge, your problems be tiny, and your phone battery never betray you.",
-  "You're actually a good human. 😂",
+  "Your smile is contagious.",
+  "Your craziness is actually adorable.",
+  "You make ordinary conversations interesting.",
+  "You deserve all the happiness.",
+  "Never stop being yourself.",
   "Don't let anyone steal your smile.",
-  "Stop overthinking, idiot.",
-  "Stay the same crazy person.",
-  "Your smile deserves unlimited protection.",
-  "Never change your weird personality.",
   "You are strong, even on the days you forget to believe it.",
-  "Life gets less boring because you exist.",
-  "If anyone says you are too much, tell them you come in the correct amount.",
-  "You deserve soft days and people who understand your silence."
+  "You deserve soft days and people who understand your silence.",
+  "Your laugh makes the room feel a little brighter.",
+  "Be gentle with yourself; you are doing better than you think.",
+  "May this year bring you cozy moments and lovely surprises.",
+  "You make the little moments feel special.",
+  "You have a wonderful way of making people feel welcome.",
+  "A reminder: you are appreciated exactly as you are."
 ];
 
-const confettiColors = ["#8b5cf6", "#5b7cfa", "#2dd4bf", "#a78bfa", "#d9e8ff", "#16b8c2"];
+const confettiColors = ["#ee9fc4", "#c5afea", "#a9d8ec", "#f7c9b3", "#f4d988", "#fff3f8"];
 let wishMade = false;
 let lastMessageIndex = -1;
 let uploadedPhotos = [];
@@ -84,7 +83,7 @@ let lightboxPhotos = [];
 let lightboxIndex = 0;
 
 const fallbackPhoto = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#37415c"/><stop offset="1" stop-color="#7c5cf4"/></linearGradient></defs><rect width="640" height="800" fill="url(#g)"/><circle cx="320" cy="320" r="115" fill="#55d8dc" opacity=".8"/><path d="M92 700c30-145 128-218 228-218s198 73 228 218" fill="#d9e8ff" opacity=".8"/><text x="320" y="770" fill="#f1f3fc" font-family="sans-serif" font-size="24" text-anchor="middle">a little memory ♡</text></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8d7e8"/><stop offset="1" stop-color="#c5b8ea"/></linearGradient></defs><rect width="640" height="800" fill="url(#g)"/><circle cx="320" cy="320" r="115" fill="#ffd1de" opacity=".9"/><path d="M92 700c30-145 128-218 228-218s198 73 228 218" fill="#acd9ed" opacity=".9"/><text x="320" y="770" fill="#765d7e" font-family="sans-serif" font-size="24" text-anchor="middle">a little memory ♡</text></svg>'
 )}`;
 
 function createOpeningStars() {
@@ -101,7 +100,7 @@ function createOpeningStars() {
 }
 
 function typeOpeningGreeting() {
-  const message = "A little cinema, a lot of chaos, and one special human.";
+  const message = "A little magic for your very special day.";
   let index = 0;
   openingTyped.textContent = "";
   const typeInterval = window.setInterval(() => {
@@ -148,11 +147,14 @@ async function setMusicPlaying(shouldPlay) {
 function enterWebsite() {
   cinemaEnvelope.classList.add("is-open");
   openingButton.disabled = true;
-  setMusicPlaying(true);
+  window.setTimeout(() => {
+    cinematicOpening.classList.add("is-revealing");
+    typeOpeningGreeting();
+  }, 420);
   window.setTimeout(() => {
     cinematicOpening.classList.add("is-leaving");
     launchConfetti(75);
-  }, 650);
+  }, 2850);
 }
 
 function openGift() {
@@ -230,6 +232,8 @@ function createFriendshipHearts() {
     ["#friendship", "8%", "69%"],
     ["#gallery", "91%", "22%"],
     ["#photo-wall", "5%", "71%"],
+    ["#when", "7%", "18%"],
+    ["#gifts", "92%", "70%"],
     ["#message", "93%", "13%"],
     ["#finale", "10%", "35%"]
   ];
@@ -253,6 +257,19 @@ function createFriendshipHearts() {
   });
 }
 
+function addLetterReveal() {
+  const letter = document.querySelector(".message-card");
+  if (!("IntersectionObserver" in window)) return;
+
+  letter.classList.add("letter-pending");
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    letter.classList.add("letter-revealed");
+    observer.disconnect();
+  }, { threshold: 0.18 });
+  observer.observe(letter);
+}
+
 function startSecretSurprise() {
   secretSurprise.hidden = false;
   secretReveal.hidden = true;
@@ -262,7 +279,7 @@ function startSecretSurprise() {
   launchConfetti(90);
 
   let count = 3;
-  secretWarning.textContent = "WARNING: emotional damage and excessive happiness detected.";
+  secretWarning.textContent = "Get ready for a little birthday magic...";
   secretCountdown.textContent = String(count);
   const timer = window.setInterval(() => {
     count -= 1;
@@ -300,8 +317,8 @@ function updateCountdown() {
   document.querySelector("#count-minutes").textContent = String(minutes).padStart(2, "0");
   document.querySelector("#count-seconds").textContent = String(seconds).padStart(2, "0");
   document.querySelector("#countdown-caption").textContent = days === 0
-    ? "It's your day! Time for your annual main-character moment."
-    : "Counting down to your annual main-character moment.";
+    ? "It's your birthday! Let the wishes and cake begin."
+    : "Counting down to a day full of birthday magic.";
 }
 
 function setPhotoSource(image, source) {
@@ -434,6 +451,25 @@ wishButton.addEventListener("click", makeWish);
 blowButton.addEventListener("click", blowCandles);
 mysteryButton.addEventListener("click", startSecretSurprise);
 openingButton.addEventListener("click", enterWebsite);
+document.querySelectorAll(".when-envelope").forEach((button) => {
+  button.addEventListener("click", () => {
+    const note = document.getElementById(button.getAttribute("aria-controls"));
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+    button.classList.toggle("is-open", !isOpen);
+    note.hidden = isOpen;
+  });
+});
+document.querySelectorAll(".little-gift").forEach((gift) => {
+  gift.addEventListener("click", () => {
+    const message = document.getElementById(gift.getAttribute("aria-controls"));
+    const isOpen = gift.getAttribute("aria-expanded") === "true";
+    gift.setAttribute("aria-expanded", String(!isOpen));
+    gift.classList.toggle("is-open", !isOpen);
+    message.hidden = isOpen;
+    if (!isOpen) launchConfetti(32);
+  });
+});
 musicToggle.addEventListener("click", () => {
   setMusicPlaying(musicToggle.getAttribute("aria-pressed") !== "true");
 });
@@ -467,6 +503,7 @@ document.querySelector("#replay-button").addEventListener("click", () => {
   cinematicOpening.hidden = false;
   cinematicOpening.classList.remove("is-leaving");
   cinemaEnvelope.classList.remove("is-open");
+  cinematicOpening.classList.remove("is-revealing");
   openingButton.disabled = false;
   openingTyped.textContent = "";
   typeOpeningGreeting();
@@ -477,7 +514,7 @@ updateCountdown();
 window.setInterval(updateCountdown, 1000);
 createOpeningStars();
 createFriendshipHearts();
-typeOpeningGreeting();
+addLetterReveal();
 
 const savedVolume = sessionStorage.getItem("birthday-music-volume");
 if (savedVolume !== null) {
