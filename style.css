@@ -634,25 +634,15 @@ button:focus-visible, a:focus-visible { outline-color: #f7d8c5; }
 @media (max-width: 520px) {
   .cinema-envelope { animation-name: envelope-float-mobile; }
   .opening-content h1 { font-size: clamp(25px, 7vw, 29px); }
-  .opening-photo-bubble { width: clamp(56px, 16vw, 68px); }
-  .opening-photo-bubble:nth-child(1) { left: 3%; top: 4%; }
-  .opening-photo-bubble:nth-child(2) { right: 3%; top: 4%; }
-  .opening-photo-bubble:nth-child(3) { left: 3%; top: 25%; }
-  .opening-photo-bubble:nth-child(4) { right: 3%; top: 25%; }
-  .opening-photo-bubble:nth-child(5) { left: 3%; bottom: 4%; }
-  .opening-photo-bubble:nth-child(6) { right: 3%; bottom: 4%; }
-  .opening-photo-bubble:nth-child(7) { left: 22%; top: 4%; }
-  .opening-photo-bubble:nth-child(8) { right: 22%; bottom: 4%; }
-  .opening-photo-bubble:nth-child(9) { left: 22%; top: 16%; }
-  .opening-photo-bubble:nth-child(10) { right: 22%; top: 16%; }
+  .opening-photo-bubble { width: clamp(52px, 15vw, 68px); }
   @keyframes envelope-float-mobile {
     0%, 100% { transform: scale(.88) translateY(0); }
     50% { transform: scale(.88) translateY(-7px); }
   }
 }
 @keyframes opening-photo-float {
-  0%, 100% { transform: translateY(0) rotate(var(--bubble-tilt, -2deg)); }
-  50% { transform: translateY(var(--bubble-float, -12px)) rotate(2deg); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--bubble-tilt, -2deg)); }
+  50% { transform: translate(-50%, calc(-50% - var(--bubble-rise, 12px))) rotate(2deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cinema-envelope { animation: none; }

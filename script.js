@@ -102,32 +102,31 @@ function createOpeningStars() {
 }
 
 function createOpeningMemories() {
-  const positions = [
-    { left: "3%", top: "5%" },
-    { right: "4%", top: "11%" },
-    { left: "4%", top: "39%" },
-    { right: "4%", top: "43%" },
-    { left: "4%", bottom: "6%" },
-    { right: "4%", bottom: "6%" },
-    { left: "24%", top: "6%" },
-    { right: "24%", bottom: "6%" },
-    { left: "23%", top: "81%" },
-    { right: "23%", top: "78%" }
+  const gridRows = [
+    [0, 1, 2, 3, 4],
+    [0, 1, 3, 4],
+    [0, 2, 4],
+    [0, 1, 3, 4],
+    [0, 1, 2, 3, 4]
   ];
   const photoPool = birthdayPhotos.slice();
+  const positions = gridRows.flatMap((columns, row) => columns.map((column) => ({ row, column })));
 
-  positions.forEach((position) => {
-    const photoIndex = Math.floor(Math.random() * photoPool.length);
-    const photo = photoPool.splice(photoIndex, 1)[0];
+  for (let index = photoPool.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [photoPool[index], photoPool[swapIndex]] = [photoPool[swapIndex], photoPool[index]];
+  }
+
+  photoPool.forEach((photo, index) => {
+    const position = positions[index];
     const bubble = document.createElement("span");
     const image = new Image();
 
     bubble.className = "opening-photo-bubble";
-    Object.entries(position).forEach(([property, value]) => {
-      bubble.style[property] = value;
-    });
+    bubble.style.left = `${10 + position.column * 20}%`;
+    bubble.style.top = `${10 + position.row * 20}%`;
     bubble.style.animationDelay = `${Math.random() * -5}s`;
-    bubble.style.setProperty("--bubble-float", `${-7 - Math.random() * 8}px`);
+    bubble.style.setProperty("--bubble-rise", `${7 + Math.random() * 8}px`);
     bubble.style.setProperty("--bubble-tilt", `${Math.round(Math.random() * 8 - 4)}deg`);
 
     image.src = photo.image;
