@@ -76,7 +76,7 @@ const friendshipMessages = [
   "You deserve soft days and people who understand your silence."
 ];
 
-const confettiColors = ["#54182b", "#b4182d", "#fdaa81", "#fff1e4", "#e9c9b8", "#8f2335"];
+const confettiColors = ["#8b5cf6", "#5b7cfa", "#2dd4bf", "#a78bfa", "#d9e8ff", "#16b8c2"];
 let wishMade = false;
 let lastMessageIndex = -1;
 let uploadedPhotos = [];
@@ -84,7 +84,7 @@ let lightboxPhotos = [];
 let lightboxIndex = 0;
 
 const fallbackPhoto = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#37415c"/><stop offset="1" stop-color="#b4182d"/></linearGradient></defs><rect width="640" height="800" fill="url(#g)"/><circle cx="320" cy="320" r="115" fill="#fdaa81" opacity=".8"/><path d="M92 700c30-145 128-218 228-218s198 73 228 218" fill="#fff1e4" opacity=".8"/><text x="320" y="770" fill="#fff1e4" font-family="sans-serif" font-size="24" text-anchor="middle">a little memory ♡</text></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#37415c"/><stop offset="1" stop-color="#7c5cf4"/></linearGradient></defs><rect width="640" height="800" fill="url(#g)"/><circle cx="320" cy="320" r="115" fill="#55d8dc" opacity=".8"/><path d="M92 700c30-145 128-218 228-218s198 73 228 218" fill="#d9e8ff" opacity=".8"/><text x="320" y="770" fill="#f1f3fc" font-family="sans-serif" font-size="24" text-anchor="middle">a little memory ♡</text></svg>'
 )}`;
 
 function createOpeningStars() {
